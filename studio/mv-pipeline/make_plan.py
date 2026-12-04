@@ -17,7 +17,7 @@ S=[ # t0, img, move, extras
 (35.24,'m06',dict(z0=1.0,z1=1.12,x0=0.02,x1=-0.02,y0=0.0,y1=-0.05,par=35,par_dir=0),dict(energy=1,confetti=True)),
 (38.95,'m01',dict(z0=1.16,z1=1.04,y0=-0.06,y1=-0.02,par=35,par_dir=0),dict(energy=1,flash=True,confetti=True,sparkle=1.0)),
 (42.66,'m03',dict(z0=1.15,z1=1.25,x0=0.0,x1=0.03,y0=-0.09,y1=-0.10,par=30,par_dir=0),dict(energy=1)),
-(46.37,'m08',dict(z0=1.02,z1=1.10,y0=-0.10,y1=-0.12,par=30,par_dir=180),dict(energy=0.9,leak=True)),
+(46.37,'m09',dict(z0=1.04,z1=1.16,x0=0.02,x1=-0.01,y0=-0.06,y1=-0.08,par=30,par_dir=180),dict(energy=0.9,leak=True)),
 (50.08,'m02',dict(z0=1.12,z1=1.24,x0=-0.03,x1=-0.05,y0=-0.08,y1=-0.10,par=30,par_dir=90),dict(energy=0.9)),
 (53.79,'m04',dict(z0=1.10,z1=1.32,y0=-0.08,y1=-0.12,par=25,par_dir=0),dict(energy=1,flash=True,sparkle=1.0)),
 ]
@@ -27,6 +27,8 @@ for t,img,mv,ex in S:
 uses={}
 for d in shots:
     k=uses.get(d['img'],0); d['aoff']=[0.0,1.7,3.1][k]; uses[d['img']]=k+1
+for i in (5, 7, 14):  # punchline lines: full-strength faces
+    shots[i]['strong'] = True
 shots.append(dict(t0=56.8,endcard=True,sparkle=1.0))
 P=json.load(open('lyrics.json'))  # private: lyrics, floats, title (not in the public repo)
 plan=dict(start=T0,duration=60,shots=shots,lyrics=P['lyrics'],floats=P['floats'],

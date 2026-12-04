@@ -32,3 +32,23 @@ ffmpeg -v error -y -i $D/d0.mp4 -r 15 $O/d0.mp4
 ffmpeg -v error -y -ss 9 -t 4.5 -i $D/d9.mp4 -r 15 $O/d9.mp4
 ffmpeg -v error -y -i $D/d15.mp4 -r 15 $O/d15.mp4
 echo "LivePortrait ready in $LP_ROOT/LivePortrait"
+
+# Motion strength: LP_STRENGTH=0.5 halves head turns and expressions (relative mode)
+cd "$LP_ROOT/LivePortrait"; "$PY" - <<'PY'
+p='src/live_portrait_pipeline.py'; s=open(p).read()
+old="""                R_new = (R_d_i @ R_d_0.permute(0, 2, 1)) @ R_s
+                delta_new = x_s_info['exp'] + (x_d_i_info['exp'] - x_d_0_info['exp'])
+                scale_new = x_s_info['scale'] * (x_d_i_info['scale'] / x_d_0_info['scale'])
+                t_new = x_s_info['t'] + (x_d_i_info['t'] - x_d_0_info['t'])"""
+new="""                k = float(os.environ.get('LP_STRENGTH', '1'))  # <1 = softer motion and expressions
+                R_rel = R_d_i @ R_d_0.permute(0, 2, 1)
+                if k != 1.0:
+                    from scipy.spatial.transform import Rotation
+                    rv = Rotation.from_matrix(R_rel[0].detach().cpu().numpy().astype(np.float64)).as_rotvec() * k
+                    R_rel = torch.from_numpy(Rotation.from_rotvec(rv).as_matrix()).to(R_rel)[None]
+                R_new = R_rel @ R_s
+                delta_new = x_s_info['exp'] + k * (x_d_i_info['exp'] - x_d_0_info['exp'])
+                scale_new = x_s_info['scale'] * (1 + k * (x_d_i_info['scale'] / x_d_0_info['scale'] - 1))
+                t_new = x_s_info['t'] + k * (x_d_i_info['t'] - x_d_0_info['t'])"""
+if old in s: open(p,'w').write(s.replace(old,new))
+PY

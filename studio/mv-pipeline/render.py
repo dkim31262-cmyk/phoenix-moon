@@ -43,19 +43,21 @@ def prep(im):
     return cv2.addWeighted(big, 1.35, blur, -0.35, 0).astype(np.float32)
 
 
-def anim_path(key):
-    if not os.path.isdir(ANIM):
+def anim_path(key, soft=False):
+    d = ANIM + '_soft' if soft and os.path.isdir(ANIM + '_soft') else ANIM
+    if not os.path.isdir(d):
         return None
-    for f in sorted(os.listdir(ANIM)):
+    for f in sorted(os.listdir(d)):
         if f.startswith(key + '--') and f.endswith('.mp4') and 'concat' not in f:
-            return os.path.join(ANIM, f)
+            return os.path.join(d, f)
     return None
 
 
-def frames_of(key):
-    if key in vcache:
-        vcache.move_to_end(key); return vcache[key]
-    p = anim_path(key)
+def frames_of(key, soft=False):
+    ck = (key, soft)
+    if ck in vcache:
+        vcache.move_to_end(ck); return vcache[ck]
+    p = anim_path(key, soft)
     fr = []
     if p:
         cap = cv2.VideoCapture(p)
@@ -63,12 +65,12 @@ def frames_of(key):
             ok, im = cap.read()
             if not ok: break
             fr.append(im)
-    vcache[key] = fr
+    vcache[ck] = fr
     if len(vcache) > 3: vcache.popitem(last=False)
     return fr
 
 
-def load(key, ts=None):
+def load(key, ts=None, soft=False):
     """ts = seconds since shot start (None -> still). returns (float img, depth)"""
     if key not in cache:
         im = cv2.imread(f'{S}/kf/{key}.png')
@@ -77,7 +79,7 @@ def load(key, ts=None):
         dd = cv2.resize(d, (big.shape[1], big.shape[0]), interpolation=cv2.INTER_LINEAR)
         cache[key] = (big, dd, im.shape[:2])
     big, dd, hw = cache[key]
-    fr = frames_of(key) if ts is not None else []
+    fr = frames_of(key, soft) if ts is not None else []
     if len(fr) < 2:
         return big, dd
     n = len(fr); x = ts * AFPS
@@ -114,7 +116,8 @@ def camera(shot, u):
 
 
 def frame_from(shot, u, bump, ts=None):
-    src, dep = load(shot['img'], None if ts is None else ts + shot.get('aoff', 0.0))
+    # punchline shots ('strong') keep the full LivePortrait motion; the rest use the softer clips
+    src, dep = load(shot['img'], None if ts is None else ts + shot.get('aoff', 0.0), soft=not shot.get('strong'))
     sh, sw = src.shape[:2]
     z, px, py, vx, vy = camera(shot, u)
     z *= 1 + bump
