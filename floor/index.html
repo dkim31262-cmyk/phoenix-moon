@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ฐานชีวิต · Today's Floor</title>
 <meta name="description" content="ฐานชีวิตวันนี้: นอน พัก ฟื้นฟู สายใย · Today's floor: sleep, rest, recover, bonds. Stays on this device.">
-<meta name="theme-color" content="#050403">
+<meta name="theme-color" content="#03050C">
 <meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -15,99 +15,133 @@
 <link rel="apple-touch-icon" href="/floor/icon-180.png">
 <link rel="icon" type="image/png" href="/floor/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Taviraj:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ground:#050403;
+  --night:#03050C;
   --gold:#E8C872;
-  --gold-soft:rgba(232,200,114,.16);
-  --gold-line:rgba(232,200,114,.28);
-  --quiet:#A8A29A;
+  --gold-pale:#F3E3B0;
+  --gold-soft:rgba(232,200,114,.14);
+  --gold-line:rgba(232,200,114,.32);
+  --ivory:#F2EBDD;
+  --quiet:#B4AE9F;
+  --stone:#060914;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--ground);color:var(--gold);font-family:'Prompt',system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%}
-body{min-height:100vh;min-height:100dvh}
+html{background:var(--stone)}
+body{
+  margin:0;color:var(--gold);font-family:'Taviraj',Georgia,serif;-webkit-text-size-adjust:100%;
+  background:linear-gradient(180deg,#03050C 0%,#0A1130 45%,#16204A 88%,var(--stone) 100%);
+  min-height:100vh;min-height:100dvh
+}
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none}
+.sky svg{width:100%;height:100%}
+main,footer,.castle{position:relative;z-index:1}
 main{
   max-width:440px;margin:0 auto;
-  padding:max(40px,calc(env(safe-area-inset-top) + 28px)) 24px max(32px,calc(env(safe-area-inset-bottom) + 24px));
-  display:flex;flex-direction:column;gap:44px
+  padding:max(36px,calc(env(safe-area-inset-top) + 24px)) 24px 8px;
+  display:flex;flex-direction:column;gap:40px
 }
-.eyebrow{margin:0;font-size:.85rem;font-weight:400;color:var(--quiet)}
-.caps{font-size:.78rem;letter-spacing:.18em}
+.caps{font-family:'Cinzel',Georgia,serif;letter-spacing:.18em}
+header{text-align:center}
+.eyebrow{margin:0;font-size:1rem;font-weight:400;color:var(--gold)}
+.eyebrow .caps{font-size:.72rem;color:var(--quiet)}
 .date{margin:6px 0 0;font-size:.95rem;font-weight:300;color:var(--quiet)}
-.hero{display:flex;align-items:center;gap:24px}
-.hero svg{flex:none;width:112px;height:112px}
-.count{margin:0;font-size:3rem;font-weight:500;line-height:1.05;font-variant-numeric:tabular-nums}
-.count-en{margin:4px 0 0;font-size:1rem;font-weight:300;color:var(--quiet)}
+.hero{display:flex;flex-direction:column;align-items:center;gap:6px}
+.hero svg{width:min(78vw,300px);height:auto;display:block}
+.count{margin:6px 0 0;font-size:3rem;font-weight:500;line-height:1.1;color:var(--gold);font-variant-numeric:tabular-nums}
+.count-en{margin:0;font-size:.78rem;color:var(--quiet)}
 .items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .item{
   width:100%;min-height:64px;padding:12px 18px;
   display:flex;align-items:center;gap:16px;
-  background:transparent;color:inherit;font:inherit;text-align:left;
+  background:rgba(6,9,20,.86);color:inherit;font:inherit;text-align:left;
   border:1px solid var(--gold-line);border-radius:16px;cursor:pointer;
   transition:background .25s ease,border-color .25s ease
 }
 .item:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.item[aria-pressed="true"]{background:var(--gold-soft);border-color:rgba(232,200,114,.55)}
-.mark{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center}
-.mark svg{width:15px;height:15px;opacity:0;transition:opacity .2s ease}
+.item[aria-pressed="true"]{background:#2A2618;border-color:rgba(232,200,114,.7)}
+.mark{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center}
+.mark svg{width:16px;height:16px;opacity:0;transition:opacity .2s ease}
 .item[aria-pressed="true"] .mark{background:var(--gold)}
 .item[aria-pressed="true"] .mark svg{opacity:1}
 .words{display:flex;flex-direction:column;line-height:1.3}
-.th{font-size:1.15rem;font-weight:400;padding-top:2px}
-.en{font-size:.85rem;font-weight:300;color:var(--quiet)}
-.next{border-top:1px solid var(--gold-line);padding-top:22px}
-.next-label{margin:0;font-size:.85rem;color:var(--quiet)}
-.next-th{margin:8px 0 0;font-size:1.3rem;font-weight:400}
-.next-en{margin:2px 0 0;font-size:.95rem;font-weight:300;color:var(--quiet)}
-.history h2{margin:0 0 14px;font-size:.85rem;font-weight:400;color:var(--quiet)}
-.dots{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;max-width:280px}
-.dot{aspect-ratio:1;border-radius:50%;background:var(--gold-soft)}
-.dot.today{box-shadow:0 0 0 2px var(--ground),0 0 0 3.5px var(--gold)}
-.history p{margin:14px 0 0;font-size:.9rem;font-weight:300;color:var(--quiet)}
-footer{margin-top:8px;font-size:.72rem;font-weight:300;line-height:1.7;color:var(--quiet)}
+.th{font-size:1.25rem;font-weight:500;color:var(--ivory);padding-top:2px}
+.en{font-size:.68rem;color:var(--quiet);margin-top:2px}
+.ornament{display:flex;align-items:center;gap:12px;color:var(--gold-line)}
+.ornament::before,.ornament::after{content:"";flex:1;height:1px;background:var(--gold-line)}
+.ornament svg{width:22px;height:22px;flex:none}
+.next{text-align:center}
+.next-label{margin:18px 0 0;font-size:.95rem;color:var(--quiet)}
+.next-label .caps{font-size:.68rem}
+.next-th{margin:8px 0 0;font-size:1.5rem;font-weight:500;color:var(--gold)}
+.next-en{margin:4px 0 0;font-size:.72rem;color:var(--quiet)}
+.history{text-align:center}
+.history h2{margin:0 0 16px;font-size:.95rem;font-weight:400;color:var(--quiet)}
+.history h2 .caps{font-size:.68rem}
+.moons{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;max-width:300px;margin:0 auto}
+.moons svg{width:100%;height:auto;display:block}
+.history p{margin:16px 0 0;font-size:.95rem;font-weight:300;color:var(--quiet)}
+.castle{width:100%;max-width:720px;margin:28px auto 0;line-height:0}
+.castle svg{width:100%;height:auto;display:block}
+footer{background:var(--stone);padding:4px 24px max(28px,calc(env(safe-area-inset-bottom) + 20px))}
+footer div{max-width:440px;margin:0 auto;font-size:.8rem;font-weight:300;line-height:1.7;color:var(--quiet)}
 footer p{margin:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
+<div class="sky" aria-hidden="true"><svg id="sky" preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 860"></svg></div>
 <main>
   <header>
-    <p class="eyebrow">ฐานชีวิตวันนี้ · <span class="caps">TODAY'S FLOOR</span></p>
+    <p class="eyebrow">ฐานชีวิตวันนี้ · <span class="caps">Today's Floor</span></p>
     <p class="date" id="date"></p>
   </header>
 
   <section class="hero" aria-live="polite">
-    <svg viewBox="0 0 100 100" role="img" id="moon" aria-label="">
-      <circle cx="50" cy="50" r="46" fill="rgba(232,200,114,.16)"/>
-      <path id="lit" fill="#E8C872" d=""/>
+    <svg viewBox="0 0 320 400" role="img" id="moon" aria-label="">
+      <defs>
+        <radialGradient id="mf" cx="130" cy="195" r="120" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FBF5E4"/><stop offset=".7" stop-color="#EEDFB6"/><stop offset="1" stop-color="#D9C38C"/></radialGradient>
+        <radialGradient id="halo" cx="160" cy="225" r="160" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F3E3B0" stop-opacity=".22"/><stop offset="1" stop-color="#F3E3B0" stop-opacity="0"/></radialGradient>
+        <clipPath id="litclip"><path id="litc" d=""/></clipPath>
+      </defs>
+      <circle cx="160" cy="225" r="160" fill="url(#halo)"/>
+      <path id="arch-a" fill="none" stroke="#E8C872" stroke-opacity=".8" stroke-width="2"/>
+      <path id="arch-b" fill="none" stroke="#E8C872" stroke-opacity=".45" stroke-width="1"/>
+      <g id="rose" opacity=".6"></g>
+      <circle cx="160" cy="225" r="92" fill="#141C3E" stroke="#E8C872" stroke-opacity=".5" stroke-width="1"/>
+      <path id="lit" fill="url(#mf)" d=""/>
+      <g clip-path="url(#litclip)" fill="none" stroke-linejoin="round" stroke-linecap="round" id="seams"></g>
     </svg>
-    <div>
-      <p class="count" id="count"></p>
-      <p class="count-en" id="count-en"></p>
-    </div>
+    <p class="count" id="count"></p>
+    <p class="count-en caps" id="count-en"></p>
   </section>
 
   <ul class="items" id="items"></ul>
 
   <section class="next" aria-live="polite">
-    <p class="next-label">ก้าวต่อไป · <span class="caps">NEXT</span></p>
+    <div class="ornament" aria-hidden="true"><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="9" fill="#141C3E" stroke="#E8C872" stroke-width="1.2"/><path d="M11,2 A9,9 0 0 1 11,20 A4.5,9 0 0 0 11,2 Z" fill="#F3E3B0"/></svg></div>
+    <p class="next-label">ก้าวต่อไป · <span class="caps">Next</span></p>
     <p class="next-th" id="next-th"></p>
-    <p class="next-en" id="next-en"></p>
+    <p class="next-en caps" id="next-en"></p>
   </section>
 
   <section class="history">
-    <h2>28 วันล่าสุด · <span class="caps">LAST 28 DAYS</span></h2>
-    <div class="dots" id="dots" role="img"></div>
+    <h2>28 วันล่าสุด · <span class="caps">Last 28 days</span></h2>
+    <div class="moons" id="moons" role="img"></div>
     <p id="full-days"></p>
   </section>
+</main>
 
-  <footer>
+<div class="castle" aria-hidden="true"><svg id="castle" viewBox="0 1600 1290 760" preserveAspectRatio="xMidYMax meet"></svg></div>
+
+<footer>
+  <div>
     <p>เก็บไว้ในเครื่องนี้เท่านั้น ไม่ส่งไปไหน · Stays on this device only.</p>
     <p>ฐานชีวิตเป็นการดูแลตัวเอง ไม่ใช่การรักษา · Self-care, not treatment.</p>
     <p>© 2569 · จัดทำโดย Dr. BlueGray (นพ. นครินทร์ คงเจาะ, ว.66343) × พี่ซาน</p>
-  </footer>
-</main>
+  </div>
+</footer>
 
 <script>
 const ITEMS=[
@@ -117,7 +151,8 @@ const ITEMS=[
   {th:'สายใย',en:'Bonds'}
 ];
 const KEY='phoenix-floor-v1';
-const CHECK='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#050403" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const NS='http://www.w3.org/2000/svg';
+const CHECK='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#03050C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 function load(){
   try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s.log==='object')return s}catch(e){}
@@ -132,15 +167,87 @@ function prune(s,today){
   const cut=new Date(today);cut.setDate(cut.getDate()-400);const ck=dayKey(cut);
   for(const k of Object.keys(s.log))if(k<ck)delete s.log[k];
 }
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 
-// Waxing moon, lit from the right; f from 0 to 1.
-function litPath(f){
-  if(f<=0)return'';
-  const cx=50,cy=50,r=46;
-  if(f>=1)return`M${cx},${cy-r} A${r},${r} 0 1 1 ${cx},${cy+r} A${r},${r} 0 1 1 ${cx},${cy-r} Z`;
+// Moon lit from the right as it waxes; f from 0 to 1. Waning mirrors it.
+function phasePath(cx,cy,r,f,waning){
+  if(f<=0.001)return'';
+  if(f>=0.999)return`M${cx},${cy-r} A${r},${r} 0 1 1 ${cx},${cy+r} A${r},${r} 0 1 1 ${cx},${cy-r} Z`;
   const rx=(r*Math.abs(1-2*f)).toFixed(2);
-  const sweep=f>0.5?1:0;
-  return`M${cx},${cy-r} A${r},${r} 0 0 1 ${cx},${cy+r} A${rx},${r} 0 0 ${sweep} ${cx},${cy-r} Z`;
+  const s1=waning?0:1;
+  const s2=waning?(f>0.5?0:1):(f>0.5?1:0);
+  return`M${cx},${cy-r} A${r},${r} 0 0 ${s1} ${cx},${cy+r} A${rx},${r} 0 0 ${s2} ${cx},${cy-r} Z`;
+}
+function arch(x0,x1,sy,k,bottom){
+  const r=(x1-x0)*k,cx=x0+r,ax=(x0+x1)/2,ay=sy-Math.sqrt(r*r-(cx-ax)**2);
+  return`M${x0},${bottom} L${x0},${sy} A${r},${r} 0 0 1 ${ax},${ay.toFixed(1)} A${r},${r} 0 0 1 ${x1},${sy} L${x1},${bottom}`;
+}
+function el(tag,attrs){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e}
+
+// Static art: sky, arch, rose window of eight phases, seams, castle.
+(function art(){
+  const R=rng(1717),sky=document.getElementById('sky');
+  for(let i=0;i<170;i++){
+    sky.appendChild(el('circle',{cx:(R()*400).toFixed(1),cy:(R()*860).toFixed(1),r:(0.4+R()**3*1.4).toFixed(2),fill:'#F2EBDD',opacity:(0.2+R()*0.6).toFixed(2)}));
+  }
+  document.getElementById('arch-a').setAttribute('d',arch(10,310,235,0.8,400));
+  document.getElementById('arch-b').setAttribute('d',arch(22,298,235,0.8,400));
+  const rose=document.getElementById('rose');
+  rose.appendChild(el('circle',{cx:160,cy:225,r:106,fill:'none',stroke:'#E8C872','stroke-width':1}));
+  rose.appendChild(el('circle',{cx:160,cy:225,r:136,fill:'none',stroke:'#E8C872','stroke-width':1}));
+  for(let k=0;k<8;k++){
+    const a=(k*45+22.5)*Math.PI/180;
+    rose.appendChild(el('line',{x1:(160+106*Math.cos(a)).toFixed(1),y1:(225+106*Math.sin(a)).toFixed(1),x2:(160+136*Math.cos(a)).toFixed(1),y2:(225+136*Math.sin(a)).toFixed(1),stroke:'#E8C872','stroke-width':.8}));
+  }
+  for(let i=0;i<8;i++){
+    const th=(90-i*45)*Math.PI/180,x=+(160+121*Math.cos(th)).toFixed(1),y=+(225+121*Math.sin(th)).toFixed(1);
+    rose.appendChild(el('circle',{cx:x,cy:y,r:9,fill:'#141C3E',stroke:'#E8C872','stroke-width':.8}));
+    const p=i/8,f=(1-Math.cos(2*Math.PI*p))/2,d=phasePath(x,y,9,f,p>0.5);
+    if(d)rose.appendChild(el('path',{d,fill:'#F3E3B0'}));
+  }
+  const seams=[
+    [[-300,-130],[-210,-95],[-120,-40],[-60,-18],[-40,12],[20,-8],[60,-22],[110,25],[150,60],[215,82],[300,118]],
+    [[-40,12],[-22,70],[-30,118],[5,170],[28,240],[20,300]],
+    [[60,-22],[80,-80],[92,-135],[70,-190],[78,-300]],
+    [[150,60],[178,120],[205,180],[240,230]]
+  ];
+  const g=document.getElementById('seams');
+  for(const s of seams){
+    const pts=s.map(([x,y])=>`${(160+x*92/300).toFixed(1)},${(225+y*92/300).toFixed(1)}`).join(' ');
+    g.appendChild(el('polyline',{points:pts,stroke:'#B8860B','stroke-width':2.6}));
+    g.appendChild(el('polyline',{points:pts,stroke:'#FFF0B8','stroke-width':.7,'stroke-opacity':.9}));
+  }
+  const towers=[[120,110,2120,200],[230,80,2010,250],[330,120,2090,0],[445,90,1960,300],[540,70,2060,200],[750,70,2040,220],[850,100,1940,310],[965,80,2050,0],[1065,120,2000,250],[1180,90,2110,190]];
+  let c='M0,2160 L1290,2160 L1290,2440 L0,2440 Z ';
+  for(let x=0;x<1290;x+=44)c+=`M${x},2136 h26 v26 h-26 Z `;
+  c+='M590,2160 L590,2090 L700,2090 L700,2160 Z ';
+  for(let x=592;x<700;x+=22)c+=`M${x},2072 h13 v20 h-13 Z `;
+  for(const[cx,w,top,sp]of towers){
+    c+=`M${cx-w/2},${top} h${w} v${2440-top} h${-w} Z `;
+    if(sp)c+=`M${cx-w/2-10},${top+2} L${cx},${top-sp} L${cx+w/2+10},${top+2} Z M${cx-1.5},${top-sp-26} h3 v28 h-3 Z `;
+    else for(let x=cx-w/2;x<cx+w/2-6;x+=22)c+=`M${x},${top-20} h14 v22 h-14 Z `;
+  }
+  const castle=document.getElementById('castle');
+  castle.appendChild(el('path',{d:c,fill:'#060914',stroke:'#2E3B78','stroke-opacity':.75,'stroke-width':5,'paint-order':'stroke'}));
+  const R2=rng(4242);
+  for(const[cx,w,top]of towers){
+    for(let y=top+40;y<2300;y+=78){
+      for(const ox of(w>95?[-w/4,w/4]:[0]))if(R2()<0.5){
+        const x=cx+ox;
+        castle.appendChild(el('path',{d:`M${x-6},${y+22} L${x-6},${y+6} A6,6 0 0 1 ${x+6},${y+6} L${x+6},${y+22} Z`,fill:'#F5C86A',opacity:.9}));
+      }
+    }
+  }
+  castle.appendChild(el('path',{d:'M627,2160 L627,2122 A18,18 0 0 1 663,2122 L663,2160 Z',fill:'#F5C86A',opacity:.85}));
+})();
+
+function smallMoon(c,isToday){
+  const s=el('svg',{viewBox:'0 0 40 40'});
+  if(isToday)s.appendChild(el('circle',{cx:20,cy:20,r:19,fill:'none',stroke:'#E8C872','stroke-width':1.5}));
+  s.appendChild(el('circle',{cx:20,cy:20,r:14,fill:'#141C3E',stroke:'#E8C872','stroke-opacity':.45,'stroke-width':1}));
+  const d=phasePath(20,20,14,c/4,false);
+  if(d)s.appendChild(el('path',{d,fill:'#F3E3B0'}));
+  return s;
 }
 
 const thDate=new Intl.DateTimeFormat('th-TH',{weekday:'long',day:'numeric',month:'long'});
@@ -149,12 +256,13 @@ const enDate=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month
 function render(){
   const s=load();
   const now=new Date();
-  const tk=dayKey(now);
-  const m=s.log[tk]||0;
+  const m=s.log[dayKey(now)]||0;
   const n=bits(m);
 
   document.getElementById('date').textContent=thDate.format(now)+' · '+enDate.format(now);
-  document.getElementById('lit').setAttribute('d',litPath(n/4));
+  const d=phasePath(160,225,92,n/4,false);
+  document.getElementById('lit').setAttribute('d',d);
+  document.getElementById('litc').setAttribute('d',d);
   document.getElementById('moon').setAttribute('aria-label',`ดวงจันทร์ ${n} ใน 4 · Moon ${n} of 4`);
   document.getElementById('count').textContent=n===0?'4 อย่าง':`${n} จาก 4`;
   document.getElementById('count-en').textContent=n===0?'4 things for today':`${n} of 4 done`;
@@ -167,7 +275,7 @@ function render(){
     const b=document.createElement('button');
     b.type='button';b.className='item';
     b.setAttribute('aria-pressed',on?'true':'false');
-    b.innerHTML=`<span class="mark">${CHECK}</span><span class="words"><span class="th">${it.th}</span><span class="en">${it.en}</span></span>`;
+    b.innerHTML=`<span class="mark">${CHECK}</span><span class="words"><span class="th">${it.th}</span><span class="en caps">${it.en}</span></span>`;
     b.addEventListener('click',()=>tick(i));
     li.appendChild(b);ul.appendChild(li);
   });
@@ -181,19 +289,16 @@ function render(){
     document.getElementById('next-en').textContent=ITEMS[nextI].en;
   }
 
-  const dots=document.getElementById('dots');
-  dots.innerHTML='';
+  const moons=document.getElementById('moons');
+  moons.innerHTML='';
   let full=0;
   for(let k=27;k>=0;k--){
-    const d=new Date(now);d.setDate(d.getDate()-k);
-    const c=bits(s.log[dayKey(d)]||0);
+    const day=new Date(now);day.setDate(day.getDate()-k);
+    const c=bits(s.log[dayKey(day)]||0);
     if(c===4)full++;
-    const el=document.createElement('div');
-    el.className='dot'+(k===0?' today':'');
-    if(c>0)el.style.background=`rgba(232,200,114,${(0.16+0.84*c/4).toFixed(2)})`;
-    dots.appendChild(el);
+    moons.appendChild(smallMoon(c,k===0));
   }
-  dots.setAttribute('aria-label',`ครบ 4 อย่าง ${full} วันใน 28 วัน · Full floor on ${full} of 28 days`);
+  moons.setAttribute('aria-label',`ครบ 4 อย่าง ${full} วันใน 28 วัน · Full floor on ${full} of 28 days`);
   document.getElementById('full-days').textContent=`ครบ 4 อย่าง ${full} วัน · Full floor on ${full} of 28 days`;
 }
 
