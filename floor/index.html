@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ฐานชีวิต · Today's Floor</title>
+<meta name="description" content="ฐานชีวิตวันนี้: นอน พัก ฟื้นฟู สายใย · Today's floor: sleep, rest, recover, bonds. Stays on this device.">
+<meta name="theme-color" content="#050403">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ฐานชีวิต">
+<link rel="manifest" href="/floor/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/floor/icon-180.png">
+<link rel="icon" type="image/png" href="/floor/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#050403;
+  --gold:#E8C872;
+  --gold-soft:rgba(232,200,114,.16);
+  --gold-line:rgba(232,200,114,.28);
+  --quiet:#A8A29A;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ground);color:var(--gold);font-family:'Prompt',system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh}
+main{
+  max-width:440px;margin:0 auto;
+  padding:max(40px,calc(env(safe-area-inset-top) + 28px)) 24px max(32px,calc(env(safe-area-inset-bottom) + 24px));
+  display:flex;flex-direction:column;gap:44px
+}
+.eyebrow{margin:0;font-size:.85rem;font-weight:400;color:var(--quiet)}
+.caps{font-size:.78rem;letter-spacing:.18em}
+.date{margin:6px 0 0;font-size:.95rem;font-weight:300;color:var(--quiet)}
+.hero{display:flex;align-items:center;gap:24px}
+.hero svg{flex:none;width:112px;height:112px}
+.count{margin:0;font-size:3rem;font-weight:500;line-height:1.05;font-variant-numeric:tabular-nums}
+.count-en{margin:4px 0 0;font-size:1rem;font-weight:300;color:var(--quiet)}
+.items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.item{
+  width:100%;min-height:64px;padding:12px 18px;
+  display:flex;align-items:center;gap:16px;
+  background:transparent;color:inherit;font:inherit;text-align:left;
+  border:1px solid var(--gold-line);border-radius:16px;cursor:pointer;
+  transition:background .25s ease,border-color .25s ease
+}
+.item:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.item[aria-pressed="true"]{background:var(--gold-soft);border-color:rgba(232,200,114,.55)}
+.mark{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center}
+.mark svg{width:15px;height:15px;opacity:0;transition:opacity .2s ease}
+.item[aria-pressed="true"] .mark{background:var(--gold)}
+.item[aria-pressed="true"] .mark svg{opacity:1}
+.words{display:flex;flex-direction:column;line-height:1.3}
+.th{font-size:1.15rem;font-weight:400;padding-top:2px}
+.en{font-size:.85rem;font-weight:300;color:var(--quiet)}
+.next{border-top:1px solid var(--gold-line);padding-top:22px}
+.next-label{margin:0;font-size:.85rem;color:var(--quiet)}
+.next-th{margin:8px 0 0;font-size:1.3rem;font-weight:400}
+.next-en{margin:2px 0 0;font-size:.95rem;font-weight:300;color:var(--quiet)}
+.history h2{margin:0 0 14px;font-size:.85rem;font-weight:400;color:var(--quiet)}
+.dots{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;max-width:280px}
+.dot{aspect-ratio:1;border-radius:50%;background:var(--gold-soft)}
+.dot.today{box-shadow:0 0 0 2px var(--ground),0 0 0 3.5px var(--gold)}
+.history p{margin:14px 0 0;font-size:.9rem;font-weight:300;color:var(--quiet)}
+footer{margin-top:8px;font-size:.72rem;font-weight:300;line-height:1.7;color:var(--quiet)}
+footer p{margin:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">ฐานชีวิตวันนี้ · <span class="caps">TODAY'S FLOOR</span></p>
+    <p class="date" id="date"></p>
+  </header>
+
+  <section class="hero" aria-live="polite">
+    <svg viewBox="0 0 100 100" role="img" id="moon" aria-label="">
+      <circle cx="50" cy="50" r="46" fill="rgba(232,200,114,.16)"/>
+      <path id="lit" fill="#E8C872" d=""/>
+    </svg>
+    <div>
+      <p class="count" id="count"></p>
+      <p class="count-en" id="count-en"></p>
+    </div>
+  </section>
+
+  <ul class="items" id="items"></ul>
+
+  <section class="next" aria-live="polite">
+    <p class="next-label">ก้าวต่อไป · <span class="caps">NEXT</span></p>
+    <p class="next-th" id="next-th"></p>
+    <p class="next-en" id="next-en"></p>
+  </section>
+
+  <section class="history">
+    <h2>28 วันล่าสุด · <span class="caps">LAST 28 DAYS</span></h2>
+    <div class="dots" id="dots" role="img"></div>
+    <p id="full-days"></p>
+  </section>
+
+  <footer>
+    <p>เก็บไว้ในเครื่องนี้เท่านั้น ไม่ส่งไปไหน · Stays on this device only.</p>
+    <p>ฐานชีวิตเป็นการดูแลตัวเอง ไม่ใช่การรักษา · Self-care, not treatment.</p>
+    <p>© 2569 · จัดทำโดย Dr. BlueGray (นพ. นครินทร์ คงเจาะ, ว.66343) × พี่ซาน</p>
+  </footer>
+</main>
+
+<script>
+const ITEMS=[
+  {th:'นอน',en:'Sleep'},
+  {th:'พัก',en:'Rest'},
+  {th:'ฟื้นฟู',en:'Recover'},
+  {th:'สายใย',en:'Bonds'}
+];
+const KEY='phoenix-floor-v1';
+const CHECK='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#050403" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function load(){
+  try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s.log==='object')return s}catch(e){}
+  return{log:{}};
+}
+function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+function dayKey(d){
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function bits(m){let n=0;for(let i=0;i<4;i++)if(m&(1<<i))n++;return n}
+function prune(s,today){
+  const cut=new Date(today);cut.setDate(cut.getDate()-400);const ck=dayKey(cut);
+  for(const k of Object.keys(s.log))if(k<ck)delete s.log[k];
+}
+
+// Waxing moon, lit from the right; f from 0 to 1.
+function litPath(f){
+  if(f<=0)return'';
+  const cx=50,cy=50,r=46;
+  if(f>=1)return`M${cx},${cy-r} A${r},${r} 0 1 1 ${cx},${cy+r} A${r},${r} 0 1 1 ${cx},${cy-r} Z`;
+  const rx=(r*Math.abs(1-2*f)).toFixed(2);
+  const sweep=f>0.5?1:0;
+  return`M${cx},${cy-r} A${r},${r} 0 0 1 ${cx},${cy+r} A${rx},${r} 0 0 ${sweep} ${cx},${cy-r} Z`;
+}
+
+const thDate=new Intl.DateTimeFormat('th-TH',{weekday:'long',day:'numeric',month:'long'});
+const enDate=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long'});
+
+function render(){
+  const s=load();
+  const now=new Date();
+  const tk=dayKey(now);
+  const m=s.log[tk]||0;
+  const n=bits(m);
+
+  document.getElementById('date').textContent=thDate.format(now)+' · '+enDate.format(now);
+  document.getElementById('lit').setAttribute('d',litPath(n/4));
+  document.getElementById('moon').setAttribute('aria-label',`ดวงจันทร์ ${n} ใน 4 · Moon ${n} of 4`);
+  document.getElementById('count').textContent=n===0?'4 อย่าง':`${n} จาก 4`;
+  document.getElementById('count-en').textContent=n===0?'4 things for today':`${n} of 4 done`;
+
+  const ul=document.getElementById('items');
+  ul.innerHTML='';
+  ITEMS.forEach((it,i)=>{
+    const on=!!(m&(1<<i));
+    const li=document.createElement('li');
+    const b=document.createElement('button');
+    b.type='button';b.className='item';
+    b.setAttribute('aria-pressed',on?'true':'false');
+    b.innerHTML=`<span class="mark">${CHECK}</span><span class="words"><span class="th">${it.th}</span><span class="en">${it.en}</span></span>`;
+    b.addEventListener('click',()=>tick(i));
+    li.appendChild(b);ul.appendChild(li);
+  });
+
+  const nextI=ITEMS.findIndex((_,i)=>!(m&(1<<i)));
+  if(nextI<0){
+    document.getElementById('next-th').textContent='ครบฐานแล้ว กลับไปใช้ชีวิต';
+    document.getElementById('next-en').textContent='The floor is whole. Return to life.';
+  }else{
+    document.getElementById('next-th').textContent=ITEMS[nextI].th;
+    document.getElementById('next-en').textContent=ITEMS[nextI].en;
+  }
+
+  const dots=document.getElementById('dots');
+  dots.innerHTML='';
+  let full=0;
+  for(let k=27;k>=0;k--){
+    const d=new Date(now);d.setDate(d.getDate()-k);
+    const c=bits(s.log[dayKey(d)]||0);
+    if(c===4)full++;
+    const el=document.createElement('div');
+    el.className='dot'+(k===0?' today':'');
+    if(c>0)el.style.background=`rgba(232,200,114,${(0.16+0.84*c/4).toFixed(2)})`;
+    dots.appendChild(el);
+  }
+  dots.setAttribute('aria-label',`ครบ 4 อย่าง ${full} วันใน 28 วัน · Full floor on ${full} of 28 days`);
+  document.getElementById('full-days').textContent=`ครบ 4 อย่าง ${full} วัน · Full floor on ${full} of 28 days`;
+}
+
+function tick(i){
+  const s=load();
+  const now=new Date();
+  const tk=dayKey(now);
+  s.log[tk]=(s.log[tk]||0)^(1<<i);
+  prune(s,now);
+  save(s);
+  render();
+  const btn=document.querySelectorAll('.item')[i];
+  if(btn)btn.focus({preventScroll:true});
+}
+
+// A new day starts at local midnight, also when the page stays open.
+function scheduleMidnight(){
+  const now=new Date();
+  const next=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,0,0,5);
+  setTimeout(()=>{render();scheduleMidnight()},next-now);
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+window.addEventListener('storage',e=>{if(e.key===KEY)render()});
+render();
+scheduleMidnight();
+</script>
+</body>
+</html>
